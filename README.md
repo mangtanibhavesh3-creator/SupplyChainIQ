@@ -1,12 +1,13 @@
-
 # SupplyChainIQ
 ### AI-Powered Supply Chain Intelligence Platform
 
 SupplyChainIQ is a full-stack supply chain management and intelligence platform designed to help businesses manage products, suppliers, customers, warehouses, inventory, and orders.
 
-The platform combines traditional inventory and order management with machine-learning-based demand forecasting and intelligent stock replenishment recommendations.
+It combines traditional inventory and order management with machine-learning-based demand forecasting and intelligent stock replenishment recommendations.
 
-It is developed as an academic and portfolio project using React, TypeScript, FastAPI, PostgreSQL, SQLAlchemy, and Scikit-learn.
+The project is developed as an academic and portfolio application using React, TypeScript, FastAPI, PostgreSQL, SQLAlchemy, and Scikit-learn.
+
+**GitHub Repository:** [SupplyChainIQ](https://github.com/mangtanibhavesh3-creator/SupplyChainIQ)
 
 ---
 
@@ -80,8 +81,7 @@ Supported roles:
 
 ### Order Management
 
-- Create orders for customers.
-- Add multiple products to an order.
+- Create customer orders containing multiple products.
 - Calculate order totals.
 - Confirm, ship, deliver, and cancel orders according to the order lifecycle and user permissions.
 - Deduct inventory when an order is confirmed.
@@ -133,7 +133,7 @@ Supported roles:
 
 ## 4. Project Architecture
 
-The application follows a frontend-backend architecture.
+SupplyChainIQ follows a frontend-backend architecture.
 
 ```text
 SupplyChainIQ/
@@ -149,7 +149,7 @@ SupplyChainIQ/
 │   │
 │   ├── promote_admin.py
 │   ├── requirements.txt
-│   └── .env
+│   └── .env (created locally)
 │
 ├── frontend/
 │   ├── src/
@@ -171,6 +171,7 @@ SupplyChainIQ/
 │   ├── forecasting.py
 │   └── requirements.txt
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -186,7 +187,7 @@ SupplyChainIQ/
 
 ---
 
-## 5. Database
+## 5. Database Design
 
 SupplyChainIQ uses PostgreSQL as its relational database.
 
@@ -224,18 +225,21 @@ Install the following software:
 - Node.js and npm
 - PostgreSQL
 - Git
-- Visual Studio Code
+- Visual Studio Code (recommended)
+
+The following instructions use macOS Terminal commands.
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mangtanibhavesh3-creator/SupplyChainIQ.git
+
 cd SupplyChainIQ
 ```
 
-Replace the placeholder with the actual repository URL.
-
 ### Step 2: Configure PostgreSQL
+
+Make sure your PostgreSQL server is running.
 
 Create a PostgreSQL database named:
 
@@ -243,11 +247,13 @@ Create a PostgreSQL database named:
 supplychainiq
 ```
 
-Make sure your PostgreSQL server is running.
+Use a PostgreSQL account with permission to access this database.
 
 ### Step 3: Configure Backend Environment Variables
 
 Create a `.env` file inside the `backend` directory.
+
+Add your own local database configuration:
 
 ```env
 DB_USER=your_database_username
@@ -257,11 +263,13 @@ DB_PORT=5432
 DB_NAME=supplychainiq
 ```
 
-Use your own local database credentials.
+Use the environment variables required by your local backend configuration.
 
-Never upload `.env` to GitHub.
+Never upload `.env` or actual database credentials to GitHub.
 
 ### Step 4: Install Backend Dependencies
+
+From the project root:
 
 ```bash
 cd backend
@@ -270,6 +278,8 @@ python3 -m venv venv
 
 source venv/bin/activate
 
+pip install --upgrade pip
+
 pip install -r requirements.txt
 
 pip install -r ../ml/requirements.txt
@@ -277,7 +287,7 @@ pip install -r ../ml/requirements.txt
 
 ### Step 5: Start the Backend
 
-From the `backend` directory, with the virtual environment activated:
+With the virtual environment activated, run:
 
 ```bash
 uvicorn app.main:app --reload
@@ -295,9 +305,21 @@ Interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### Step 6: Install Frontend Dependencies
+### Step 6: Set Up the Initial Administrator
 
-Open another terminal:
+Register a user through the application's registration interface.
+
+To promote the registered user to administrator, run the provided script from the backend directory:
+
+```bash
+python promote_admin.py
+```
+
+Follow the prompts in the terminal. Do not share passwords or credentials.
+
+### Step 7: Install Frontend Dependencies
+
+Open another Terminal window and run:
 
 ```bash
 cd ~/Desktop/SupplyChainIQ/frontend
@@ -305,7 +327,9 @@ cd ~/Desktop/SupplyChainIQ/frontend
 npm install
 ```
 
-### Step 7: Start the Frontend
+If you cloned the repository into a different location, use that location instead.
+
+### Step 8: Start the Frontend
 
 ```bash
 npm run dev
@@ -316,6 +340,8 @@ Frontend address:
 ```text
 http://localhost:5173
 ```
+
+Keep the backend and frontend running in separate Terminal windows while using the application.
 
 ---
 
@@ -361,11 +387,11 @@ The model uses two features:
 ### Model Training Process
 
 1. Load historical sales data from CSV.
-2. Group records by product.
+2. Prepare records separately for each product.
 3. Sort sales records by month.
 4. Generate month index values.
 5. Generate previous-month sales values.
-6. Split the prepared records into training and testing portions.
+6. Split prepared records into training and testing portions.
 7. Train a Linear Regression model.
 8. Evaluate predictions using Mean Absolute Error.
 9. Train the final model using the prepared dataset.
@@ -405,9 +431,9 @@ The model should be retrained and evaluated using representative real sales data
 
 ---
 
-## 9. Testing
+## 9. Testing and Validation
 
-### Backend
+### Backend API Testing
 
 Start the backend and open:
 
@@ -415,9 +441,9 @@ Start the backend and open:
 http://127.0.0.1:8000/docs
 ```
 
-Test the following:
+Test the following operations:
 
-- Registration and login.
+- User registration and login.
 - Product creation and listing.
 - Supplier creation and listing.
 - Customer creation and listing.
@@ -429,7 +455,7 @@ Test the following:
 - Analytics endpoints.
 - Database health checks.
 
-### Frontend Build
+### Frontend Build Validation
 
 From the frontend directory:
 
@@ -439,13 +465,13 @@ npm run build
 
 This runs TypeScript checks and generates the production frontend build.
 
-### Frontend Development
+### Frontend Development Testing
 
 ```bash
 npm run dev
 ```
 
-Test the main navigation pages and their API integration.
+Test the main navigation pages, forms, data loading, and API integration.
 
 ---
 
@@ -460,7 +486,7 @@ The project implements:
 - Database-backed application records.
 - Environment variables for database credentials.
 
-For a production deployment, additional security measures such as HTTPS, secure secret management, rate limiting, audit logging, and stronger operational monitoring should be implemented.
+For production deployment, additional security measures such as HTTPS, secure secret management, rate limiting, audit logging, and stronger operational monitoring should be implemented.
 
 ---
 
@@ -491,11 +517,13 @@ Potential improvements include:
 
 **Primary Objective:** To demonstrate how software engineering, database management, analytics, and machine learning can be combined to support inventory and supply chain decisions.
 
+**Project Status:** Implemented academic prototype, available on GitHub, with further enhancements planned.
+
 ---
 
 ## 13. Author and Repository
 
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+**GitHub Repository:**  
+https://github.com/mangtanibhavesh3-creator/SupplyChainIQ
 
-**Project Status:** Under development / Academic demonstration
-
+**Project:** SupplyChainIQ — AI-Powered Supply Chain Intelligence Platform
