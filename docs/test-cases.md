@@ -47,23 +47,51 @@ The project uses manual functional testing through the following methods:
 
 ## 4. Test Execution Results
 
-The following table is a template for recording actual execution results.
+The following results reflect the functional tests executed during local verification of SupplyChainIQ.
 
 | Test ID | Actual Result | Status |
 |---|---|---|
-| TC-01 to TC-04 | Record after execution | Not Tested |
-| TC-05 to TC-06 | Record after execution | Not Tested |
-| TC-07 to TC-09 | Record after execution | Not Tested |
-| TC-10 to TC-12 | Record after execution | Not Tested |
-| TC-13 to TC-17 | Record after execution | Not Tested |
-| TC-18 | Record after execution | Not Tested |
-| TC-19 to TC-20 | Record after execution | Not Tested |
+| TC-01 | Not yet verified | Not Tested |
+| TC-02 | Valid login returned an access token successfully. | Passed |
+| TC-03 | Not yet verified | Not Tested |
+| TC-04 | Not yet verified | Not Tested |
+| TC-05 | Not yet verified | Not Tested |
+| TC-06 | Product retrieval endpoint returned records successfully. | Passed |
+| TC-07 | Not yet verified | Not Tested |
+| TC-08 | Not yet verified | Not Tested |
+| TC-09 | Not yet verified | Not Tested |
+| TC-10 | Not yet verified | Not Tested |
+| TC-11 | Not yet verified | Not Tested |
+| TC-12 | AI inventory recommendation endpoint returned recommendation data successfully. | Passed |
+| TC-13 | Not yet verified | Not Tested |
+| TC-14 | Not independently verified | Not Tested |
+| TC-15 | Not independently verified | Not Tested |
+| TC-16 | Not independently verified | Not Tested |
+| TC-17 | Not independently verified | Not Tested |
+| TC-18 | Individual demand forecasting API returned a prediction successfully. | Passed |
+| TC-19 | Analytics overview endpoint returned summary data successfully. | Passed |
+| TC-20 | Not yet verified | Not Tested |
+| TC-21 | Inventory retrieval endpoint returned records successfully. | Passed |
+| TC-22 | Order retrieval endpoint returned records successfully. | Passed |
+
+### Additional Environment and Integration Checks
+
+| Verification | Result |
+|---|---|
+| Backend Python compilation | Passed |
+| FastAPI startup | Passed |
+| OpenAPI documentation accessibility | Passed |
+| PostgreSQL database connection | Passed |
+| Database table verification | Passed |
+| Frontend production build | Passed |
+| Frontend application navigation | Passed |
+| AI forecasting integration | Passed |
 
 Status definitions:
 
-- **Passed:** Actual result matches expected result.
-- **Failed:** Actual result differs from expected result.
-- **Not Tested:** Test has not yet been executed.
+- **Passed:** Actual result matched the expected result.
+- **Failed:** Actual result differed from the expected result.
+- **Not Tested:** The specific test has not been independently verified.
 
 ## 5. Important Validation Scenarios
 

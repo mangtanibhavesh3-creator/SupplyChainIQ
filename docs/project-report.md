@@ -7,15 +7,14 @@
 
 **Project Title:** SupplyChainIQ — AI-Powered Supply Chain Intelligence Platform
 
-**Student Name:** [Your Full Name]
+**Student Name:** Bhavesh Mangtani
 
-**Enrollment Number:** [Your Enrollment Number]
+**Student ID:** 202612109
 
-**Department:** [Department Name]
 
-**Institution:** [College / University Name]
+**Institution:** Dhirubhai Ambani University
 
-**Academic Year:** [Academic Year]
+**Academic Year:** 2026-2027
 
 ---
 
