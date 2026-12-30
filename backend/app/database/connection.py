@@ -18,9 +18,18 @@ database_url = URL.create(
     database=os.getenv("DB_NAME")
 )
 
+connect_args = {
+    "sslmode": os.getenv("DB_SSLMODE", "prefer")
+}
+
+db_hostaddr = os.getenv("DB_HOSTADDR")
+if db_hostaddr:
+    connect_args["hostaddr"] = db_hostaddr
+
 engine = create_engine(
     database_url,
-    pool_pre_ping=True
+    pool_pre_ping=True,
+    connect_args=connect_args
 )
 
 SessionLocal = sessionmaker(
