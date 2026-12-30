@@ -1,12 +1,21 @@
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
 from app.routes.common import get_record, save_record
+from app.routes.auth import get_current_user
+from app.services.permissions import require_roles
 
 
 def make_resource_router(
-    prefix, tag, model, create_schema, out_schema
+    prefix,
+    tag,
+    model,
+    create_schema,
+    out_schema,
+    create_roles,
+    update_roles
 ):
     router = APIRouter(prefix=prefix, tags=[tag])
 
@@ -15,7 +24,8 @@ def make_resource_router(
     )
     def create_record(
         data: create_schema,
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        user=Depends(require_roles(*create_roles))
     ):
         record = model(**data.model_dump())
         return save_record(db, record)
@@ -24,7 +34,8 @@ def make_resource_router(
     def list_records(
         skip: int = 0,
         limit: int = 100,
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        user=Depends(get_current_user)
     ):
         return (
             db.query(model)
@@ -37,7 +48,8 @@ def make_resource_router(
     @router.get("/{record_id}", response_model=out_schema)
     def get_one(
         record_id: int,
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        user=Depends(get_current_user)
     ):
         return get_record(db, model, record_id)
 
@@ -45,11 +57,14 @@ def make_resource_router(
     def replace_record(
         record_id: int,
         data: create_schema,
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        user=Depends(require_roles(*update_roles))
     ):
         record = get_record(db, model, record_id)
+
         for key, value in data.model_dump().items():
             setattr(record, key, value)
+
         return save_record(db, record)
 
     return router
