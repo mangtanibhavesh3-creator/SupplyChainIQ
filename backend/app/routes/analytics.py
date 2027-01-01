@@ -17,7 +17,6 @@ router = APIRouter(prefix="/analytics", tags=["Analytics"])
 
 VALID_STATUSES = ["Confirmed", "Shipped", "Delivered"]
 
-
 @router.get("/overview")
 def analytics_overview(
     db: Session = Depends(get_db),
@@ -25,34 +24,56 @@ def analytics_overview(
         "admin", "inventory_manager", "sales_manager"
     ))
 ):
-    total_products = db.query(Product).filter(
-        Product.is_active.is_(True)
-    ).count()
+    total_products = (
+        db.query(func.count(Product.id))
+        .filter(Product.is_active.is_(True))
+        .scalar_subquery()
+    )
 
-    total_orders = db.query(Order).filter(
-        Order.status.in_(VALID_STATUSES)
-    ).count()
+    total_orders = (
+        db.query(func.count(Order.id))
+        .filter(Order.status.in_(VALID_STATUSES))
+        .scalar_subquery()
+    )
 
-    revenue = db.query(
-        func.coalesce(func.sum(OrderItem.quantity * OrderItem.unit_price), 0)
-    ).join(
-        Order, Order.id == OrderItem.order_id
-    ).filter(
-        Order.status.in_(VALID_STATUSES)
-    ).scalar()
+    revenue = (
+        db.query(
+            func.coalesce(
+                func.sum(OrderItem.quantity * OrderItem.unit_price),
+                0
+            )
+        )
+        .join(Order, Order.id == OrderItem.order_id)
+        .filter(Order.status.in_(VALID_STATUSES))
+        .scalar_subquery()
+    )
 
-    total_stock = db.query(
-        func.coalesce(func.sum(Inventory.quantity), 0)
-    ).scalar()
+    total_stock = (
+        db.query(
+            func.coalesce(func.sum(Inventory.quantity), 0)
+        )
+        .scalar_subquery()
+    )
 
-    total_suppliers = db.query(Supplier).count()
+    total_suppliers = (
+        db.query(func.count(Supplier.id))
+        .scalar_subquery()
+    )
+
+    result = db.query(
+        total_products.label("total_products"),
+        total_orders.label("total_orders"),
+        revenue.label("total_revenue"),
+        total_stock.label("total_stock_units"),
+        total_suppliers.label("total_suppliers")
+    ).one()
 
     return {
-        "total_products": total_products,
-        "total_orders": total_orders,
-        "total_revenue": float(revenue),
-        "total_stock_units": int(total_stock),
-        "total_suppliers": total_suppliers
+        "total_products": int(result.total_products),
+        "total_orders": int(result.total_orders),
+        "total_revenue": float(result.total_revenue),
+        "total_stock_units": int(result.total_stock_units),
+        "total_suppliers": int(result.total_suppliers)
     }
 
 
